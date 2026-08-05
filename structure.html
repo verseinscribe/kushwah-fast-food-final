@@ -1,0 +1,189 @@
+kushwah-fast-food-v3/
+│
+├── app/
+│   ├── page.tsx *                    # Home
+│   ├── layout.tsx * 
+│   ├── globals.css *
+│   ├── loading.tsx *
+│   ├── error.tsx *
+│   ├── not-found.tsx *
+│   ├── favicon.ico *
+│   │
+│   ├── menu/ *
+│   │   ├── page.tsx
+│   │   └── [category]/
+│   │       └── page.tsx
+│   │
+│   ├── product/
+│   │   └── [slug]/
+│   │       └── page.tsx
+│   │
+│   ├── cart/ *
+│   │   └── page.tsx
+│   │
+│   ├── checkout/ *
+│   │   └── page.tsx
+│   │
+│   ├── orders/ *
+│   │   ├── page.tsx
+│   │   └── [id]/
+│   │       └── page.tsx
+│   │
+│   ├── profile/ *
+│   │   └── page.tsx
+│   │
+│   ├── search/
+│   │   └── page.tsx
+│   │
+│   ├── offers/
+│   │   └── page.tsx
+│   │
+│   ├── about/ *
+│   │   └── page.tsx
+│   │
+│   ├── contact/
+│   │   └── page.tsx
+│   │
+│   ├── privacy/
+│   │   └── page.tsx
+│   │
+│   ├── terms/
+│   │   └── page.tsx
+│   │
+│   ├── api/
+│   │   ├── menu/
+│   │   ├── cart/
+│   │   ├── checkout/
+│   │   ├── orders/
+│   │   └── search/
+│   │
+│   ├── robots.ts
+│   ├── sitemap.ts
+│   └── manifest.ts
+│
+├── components/
+│   ├── layout/
+│   │   ├── Header.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── MobileMenu.tsx
+│   │   ├── Footer.tsx
+│   │   ├── BottomNavigation.tsx
+│   │   └── ScrollToTop.tsx
+│   │
+│   ├── home/
+│   │   ├── Hero.tsx
+│   │   ├── Categories.tsx
+│   │   ├── FeaturedItems.tsx
+│   │   ├── PopularItems.tsx
+│   │   ├── Offers.tsx
+│   │   ├── Testimonials.tsx
+│   │   ├── Gallery.tsx
+│   │   ├── WhyChooseUs.tsx
+│   │   ├── RestaurantInfo.tsx
+│   │   └── CTA.tsx
+│   │
+│   ├── menu/
+│   │   ├── MenuCard.tsx
+│   │   ├── MenuGrid.tsx
+│   │   ├── CategoryTabs.tsx
+│   │   ├── Filter.tsx
+│   │   └── SearchBar.tsx
+│   │
+│   ├── product/
+│   │   ├── ProductImages.tsx
+│   │   ├── ProductInfo.tsx
+│   │   ├── AddToCart.tsx
+│   │   └── RelatedProducts.tsx
+│   │
+│   ├── cart/
+│   │   ├── CartItem.tsx
+│   │   ├── CartSummary.tsx
+│   │   └── EmptyCart.tsx
+│   │
+│   ├── checkout/
+│   │   ├── CustomerForm.tsx
+│   │   ├── OrderSummary.tsx
+│   │   └── PaymentMethod.tsx
+│   │
+│   ├── orders/
+│   │   ├── OrderCard.tsx
+│   │   └── OrderTimeline.tsx
+│   │
+│   ├── common/
+│   │   ├── Loader.tsx
+│   │   ├── EmptyState.tsx
+│   │   ├── ErrorMessage.tsx
+│   │   └── SectionTitle.tsx
+│   │
+│   └── ui/
+│       ├── Button.tsx
+│       ├── Card.tsx
+│       ├── Badge.tsx
+│       ├── Modal.tsx
+│       ├── Input.tsx
+│       ├── Dialog.tsx
+│       ├── Drawer.tsx
+│       └── Skeleton.tsx
+│
+├── lib/
+│   ├── supabase.ts
+│   ├── utils.ts
+│   ├── format.ts
+│   ├── validators.ts
+│   └── constants.ts
+│
+├── services/
+│   ├── menu.service.ts
+│   ├── cart.service.ts
+│   ├── checkout.service.ts
+│   ├── order.service.ts
+│   └── search.service.ts
+│
+├── hooks/
+│   ├── useCart.ts
+│   ├── useMenu.ts
+│   ├── useSearch.ts
+│   └── useTheme.ts
+│
+├── store/
+│   ├── cartStore.ts
+│   ├── menuStore.ts
+│   ├── searchStore.ts
+│   └── themeStore.ts
+│
+├── types/
+│   ├── menu.ts
+│   ├── cart.ts
+│   ├── order.ts
+│   ├── customer.ts
+│   └── api.ts
+│
+├── data/
+│   ├── categories.ts
+│   ├── offers.ts
+│   └── testimonials.ts
+│
+├── public/
+│   ├── images/
+│   ├── menu/
+│   ├── banners/
+│   ├── icons/
+│   ├── logo/
+│   ├── reviews/
+│   ├── fonts/
+│   ├── manifest.json
+│   └── favicon.ico
+│
+├── styles/
+│   ├── animations.css
+│   ├── variables.css
+│   └── scrollbar.css
+│
+├── middleware.ts
+├── .env.local
+├── next.config.ts
+├── tsconfig.json
+├── package.json
+├── postcss.config.mjs
+├── eslint.config.mjs
+└── README.md
