@@ -183,7 +183,7 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ initialOrderId }) 
                         : 'bg-[#EBF7FC] text-[#4AB4D9] border border-[#4AB4D9]/30'
                   }`}
                 >
-                  {order.status}
+                  {order.status === 'Order Received' ? 'Order Confirmed' : order.status}
                 </span>
               </div>
               <p className="text-xs text-[#64748B]">
@@ -241,7 +241,7 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ initialOrderId }) 
                               passed ? 'text-[#0F172A]' : 'text-[#64748B]'
                             }`}
                           >
-                            {step}
+                            {step === 'Order Received' ? 'Order Confirmed' : step}
                           </span>
                           {current && (
                             <span className="text-[10px] text-[#4AB4D9] font-bold block">
@@ -343,7 +343,7 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ initialOrderId }) 
                     {new Date(item.createdAt).toLocaleString()}
                   </span>
                 </div>
-                <span className="text-xs font-bold text-[#4AB4D9]">{item.status}</span>
+                <span className="text-xs font-bold text-[#4AB4D9]">{item.status === 'Order Received' ? 'Order Confirmed' : item.status}</span>
               </button>
             ))}
           </div>
