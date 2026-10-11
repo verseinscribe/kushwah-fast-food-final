@@ -35,9 +35,9 @@ export const FoodDetailModal: React.FC<FoodDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-200" onClick={onClose}>
+    <div className="product-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-200" onClick={onClose}>
       <div
-        className="bg-white rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl border border-gray-100 relative animate-in zoom-in-95 duration-200"
+        className="product-modal-card bg-white rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl border border-gray-100 relative animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
