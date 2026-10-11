@@ -20,7 +20,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({
   return (
     <div
       id={`food-card-${item.id}`}
-      className={`group bg-white rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between ${
+      className={`group food-card-motion bg-white rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between ${
         item.available
           ? 'border-[#E2E8F0] hover:border-[#4AB4D9] hover:shadow-lg'
           : 'border-[#E2E8F0] opacity-75 bg-[#F8FAFC]'
