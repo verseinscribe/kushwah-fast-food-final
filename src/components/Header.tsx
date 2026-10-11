@@ -77,7 +77,7 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
   };
 
   return (
-    <header className="header-glass sticky top-0 z-40 overflow-visible pt-1 bg-white/90 backdrop-blur-md shadow-xs border-b border-[#E2E8F0]">
+    <header className="header-glass sticky top-0 z-40 overflow-visible bg-white/90 backdrop-blur-md shadow-xs border-b border-[#E2E8F0]">
       {announcement && (
         <div className="bg-[#4AB4D9] text-white text-xs py-1.5 px-4 font-medium text-center flex items-center justify-center gap-2 shadow-inner">
           <span className="bg-white text-[#4AB4D9] text-[10px] uppercase font-black px-2 py-0.5 rounded-full tracking-wider shadow-xs">
@@ -91,26 +91,26 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex min-h-20 items-center justify-between gap-2 py-2">
 
           {/* Logo */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
+            className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 group text-left focus:outline-none cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#4AB4D9] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform duration-200">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#4AB4D9] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform duration-200">
               <Utensils className="w-5 h-5 stroke-[2.5]" />
             </div>
 
-            <div>
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#0F172A] block leading-none font-serif">
-                KUSHWAH{' '}
-                <span className="text-[#4AB4D9] font-sans font-extrabold text-sm uppercase">
+            <div className="min-w-0">
+              <span className="block text-base sm:text-xl lg:text-2xl font-black tracking-tight text-[#0F172A] leading-tight font-serif">
+                <span className="block sm:inline">KUSHWAH</span>{' '}
+                <span className="text-[#4AB4D9] font-sans font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap">
                   Fast Food
                 </span>
               </span>
 
-              <span className="text-[11px] font-semibold text-[#64748B] tracking-wider uppercase block mt-1">
+              <span className="hidden min-[380px]:block text-[10px] sm:text-[11px] font-semibold text-[#64748B] tracking-wide sm:tracking-wider uppercase truncate mt-1">
                 {tagline}
               </span>
             </div>
@@ -142,7 +142,7 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
           </nav>
 
           {/* Right Side */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
 
             {/* Phone */}
             {phone && (
@@ -158,7 +158,7 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
             {/* Cart */}
             <button
               onClick={onOpenCart}
-              className="relative p-3 bg-[#EBF7FC] hover:bg-[#D0E8F2] text-[#4AB4D9] rounded-full border border-[#E2E8F0] transition-all duration-200 flex items-center justify-center cursor-pointer"
+              className="relative p-2.5 sm:p-3 bg-[#EBF7FC] hover:bg-[#D0E8F2] text-[#4AB4D9] rounded-full border border-[#E2E8F0] transition-all duration-200 flex items-center justify-center cursor-pointer shrink-0"
               aria-label="Shopping Cart"
             >
               <ShoppingBag className="w-5 h-5 stroke-[2]" />
@@ -173,7 +173,7 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
             {/* Mobile Menu */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2.5 rounded-xl text-[#1E293B] hover:text-[#4AB4D9] hover:bg-[#EBF7FC] transition-colors cursor-pointer"
+              className="md:hidden p-2 sm:p-2.5 rounded-xl text-[#1E293B] hover:text-[#4AB4D9] hover:bg-[#EBF7FC] transition-colors cursor-pointer shrink-0"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? (
