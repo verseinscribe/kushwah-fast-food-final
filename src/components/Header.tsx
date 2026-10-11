@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   ShoppingBag,
-  Utensils,
   Menu as MenuIcon,
   X,
   Phone,
@@ -93,27 +92,20 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-20 items-center justify-between gap-2 py-2">
 
-          {/* Logo */}
+          {/* Official restaurant logo */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 group text-left focus:outline-none cursor-pointer"
+            aria-label="Kushwah Fast Food — Home"
+            className="flex min-w-0 flex-1 items-center text-left focus:outline-none cursor-pointer"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#4AB4D9] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform duration-200">
-              <Utensils className="w-5 h-5 stroke-[2.5]" />
-            </div>
-
-            <div className="min-w-0">
-              <span className="block text-base sm:text-xl lg:text-2xl font-black tracking-tight text-[#0F172A] leading-tight font-serif">
-                <span className="block sm:inline">KUSHWAH</span>{' '}
-                <span className="text-[#4AB4D9] font-sans font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap">
-                  Fast Food
-                </span>
-              </span>
-
-              <span className="hidden min-[380px]:block text-[10px] sm:text-[11px] font-semibold text-[#64748B] tracking-wide sm:tracking-wider uppercase truncate mt-1">
-                {tagline}
-              </span>
-            </div>
+            <img
+              src="/logo/logo.svg"
+              alt="Kushwah Fast Food"
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain shrink-0"
+              width="64"
+              height="64"
+              fetchPriority="high"
+            />
           </button>
 
           {/* Desktop Navigation */}
