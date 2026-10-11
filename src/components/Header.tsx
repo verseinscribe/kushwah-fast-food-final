@@ -77,7 +77,7 @@ const tagline = info?.tagline || 'Delicious Food • Good Mood';
   };
 
   return (
-    <header className="header-glass sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-xs border-b border-[#E2E8F0]">
+    <header className="header-glass sticky top-0 z-40 overflow-visible pt-1 bg-white/90 backdrop-blur-md shadow-xs border-b border-[#E2E8F0]">
       {announcement && (
         <div className="bg-[#4AB4D9] text-white text-xs py-1.5 px-4 font-medium text-center flex items-center justify-center gap-2 shadow-inner">
           <span className="bg-white text-[#4AB4D9] text-[10px] uppercase font-black px-2 py-0.5 rounded-full tracking-wider shadow-xs">
