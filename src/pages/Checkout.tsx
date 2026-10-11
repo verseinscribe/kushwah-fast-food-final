@@ -33,7 +33,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
 
   if (cart.length === 0) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center space-y-4">
+      <div className="site-page site-checkout-empty max-w-xl mx-auto px-4 py-16 text-center space-y-4">
         <h2 className="text-2xl font-black text-gray-900 font-serif">No Items to Checkout</h2>
         <p className="text-xs text-gray-500">Your cart is empty. Please add food items before checking out.</p>
         <button
@@ -109,7 +109,7 @@ const handleSubmitOrder = async (e: React.FormEvent) => {
 };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="site-page site-checkout max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Page Title */}
       <div className="border-b border-[#E2E8F0] pb-4">
