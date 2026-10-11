@@ -57,6 +57,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Reset scroll after each route has rendered, including direct #cart/#track URLs.
+  // CSS uses instant scrolling so page transitions cannot leave content partially clipped.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [activeTab]);
+
   useEffect(() => {
     const syncTabFromUrl = () => setActiveTab(getTabFromHash());
     window.addEventListener('popstate', syncTabFromUrl);
