@@ -1,0 +1,43 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    # Supabase says a few database requests per day may help prevent inactivity pausing.
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Make a read-only database API request
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_ANON_KEY:-}" ]]; then
+            echo "Missing GitHub Actions secrets: SUPABASE_URL and/or SUPABASE_ANON_KEY."
+            exit 1
+          fi
+
+          status="$(curl --silent --show-error \
+            --output /tmp/supabase-response.json \
+            --write-out "%{http_code}" \
+            "${SUPABASE_URL%/}/rest/v1/restaurant_settings?select=restaurant_name&limit=1" \
+            --header "apikey: ${SUPABASE_ANON_KEY}" \
+            --header "Authorization: Bearer ${SUPABASE_ANON_KEY}")"
+
+          if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+            echo "Supabase request failed with HTTP $status."
+            cat /tmp/supabase-response.json
+            exit 1
+          fi
+
+          echo "Supabase read-only request succeeded (HTTP $status)."
