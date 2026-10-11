@@ -168,9 +168,9 @@ export default function App() {
    */
   if (!browserId || isStoreOpen === null) {
     return (
-      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-6">
+      <div className="min-h-screen bg-[var(--app-bg)] flex items-center justify-center px-6 app-shell">
         <div className="text-center space-y-4">
-          <div className="relative mx-auto w-fit">
+          <div className="relative mx-auto w-fit loader-stage">
             <Loader2 className="w-10 h-10 animate-spin text-[#4AB4D9]" />
 
             <div className="absolute inset-0 flex items-center justify-center">
@@ -202,7 +202,7 @@ export default function App() {
    */
   if (!isStoreOpen) {
     return (
-      <div className="min-h-screen bg-[#0B1220] text-white flex items-center justify-center px-5 py-10 overflow-hidden relative">
+      <div className="min-h-screen closed-screen text-white flex items-center justify-center px-5 py-10 overflow-hidden relative">
         {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-[#4AB4D9]/10 blur-3xl" />
@@ -285,14 +285,14 @@ export default function App() {
    * ============================================================
    */
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#2D241E] flex flex-col font-sans">
+    <div className="min-h-screen bg-[var(--app-bg)] text-[var(--app-fg)] flex flex-col font-sans app-shell">
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onOpenCart={handleOpenCart}
       />
 
-      <main className="flex-1">
+      <main key={activeTab} className="flex-1 page-transition">
         {activeTab === 'home' && (
           <Home
             setActiveTab={setActiveTab}
