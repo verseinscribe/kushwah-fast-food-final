@@ -71,6 +71,7 @@ export default function App() {
   const [detailItemId, setDetailItemId] = useState<string | undefined>();
   const [trackedOrderId, setTrackedOrderId] = useState<string | undefined>();
   const [activeOrder, setActiveOrder] = useState<TrackedOrder | null>(null);
+  const [completionToast, setCompletionToast] = useState<string | null>(null);
   const [browserId, setBrowserId] = useState('');
   const [profile, setProfile] = useState(getCustomerProfile());
   const [copied, setCopied] = useState(false);
@@ -120,7 +121,11 @@ export default function App() {
     if (!activeOrder?.id) return;
 
     return subscribeToOrder(activeOrder.id, (updatedOrder) => {
-      if (updatedOrder.status === 'Completed' || updatedOrder.status === 'Cancelled') {
+      if (updatedOrder.status === 'Completed') {
+        setCompletionToast(`Order #${updatedOrder.orderNumber} is completed. Thank you!`);
+        window.setTimeout(() => setCompletionToast(null), 4500);
+        void refreshActiveOrder();
+      } else if (updatedOrder.status === 'Cancelled') {
         void refreshActiveOrder();
       } else {
         setActiveOrder(updatedOrder);
@@ -445,11 +450,30 @@ export default function App() {
               Order in progress · #{activeOrder.orderNumber}
             </span>
             <span className="mt-1 block truncate text-sm font-black">
-              {activeOrder.status}
+              {activeOrder.status === 'Order Received' ? 'Order Confirmed' : activeOrder.status}
             </span>
           </span>
           <ArrowUpRight className="h-5 w-5 shrink-0 text-white/70" />
         </button>
+      )}
+
+      {completionToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-sm animate-in slide-in-from-bottom-3 fade-in duration-300"
+        >
+          <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-white px-4 py-3.5 text-[#0F172A] shadow-[0_12px_35px_rgba(15,23,42,0.2)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <Check className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-black">Order Completed!</span>
+              <span className="mt-0.5 block text-xs text-[#64748B]">{completionToast}</span>
+            </span>
+            <button type="button" onClick={() => setCompletionToast(null)} aria-label="Dismiss notification" className="rounded-lg px-2 py-1 text-lg text-[#64748B] hover:bg-slate-100">×</button>
+          </div>
+        </div>
       )}
 
       <FoodDetailModal
