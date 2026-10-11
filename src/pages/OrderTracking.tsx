@@ -76,11 +76,16 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ initialOrderId }) 
   };
 
   useEffect(() => {
-    if (initialOrderId) {
-      setSearchValue(initialOrderId);
+    // Always restore the most recent order when Track is opened directly
+    // (for example from #track, the header, or browser Back/Forward).
+    const orderIdToLoad = initialOrderId || getLastOrderId();
+
+    if (orderIdToLoad) {
+      setSearchValue(orderIdToLoad);
       setSearched(true);
-      void loadOrder(initialOrderId);
+      void loadOrder(orderIdToLoad);
     } else {
+      setSearched(false);
       void loadHistory();
     }
   }, [initialOrderId]);
