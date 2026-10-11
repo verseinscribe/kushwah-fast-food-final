@@ -1,0 +1,383 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Loader2,
+  ShieldCheck,
+  Copy,
+  Check,
+  Store,
+  Clock3,
+  RefreshCw,
+} from 'lucide-react';
+
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { FoodDetailModal } from './components/FoodDetailModal';
+
+import { Home } from './pages/Home';
+import { Menu } from './pages/Menu';
+import { FoodDetail } from './pages/FoodDetail';
+import { Cart } from './pages/Cart';
+import { Checkout } from './pages/Checkout';
+import { OrderTracking } from './pages/OrderTracking';
+import { About } from './pages/About';
+import { Contact } from './pages/Contact';
+
+import { FoodItem, Order } from './types';
+import { addToCart } from './services/storage';
+
+import {
+  getBrowserId,
+  getCustomerProfile,
+  saveCustomerProfile,
+  saveLastOrderId,
+} from './services/browserService';
+
+import { supabase } from './services/supabase';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('home');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [modalItem, setModalItem] = useState<FoodItem | null>(null);
+  const [detailItemId, setDetailItemId] = useState<string | undefined>();
+  const [trackedOrderId, setTrackedOrderId] = useState<string | undefined>();
+  const [browserId, setBrowserId] = useState('');
+  const [profile, setProfile] = useState(getCustomerProfile());
+  const [copied, setCopied] = useState(false);
+
+  // null = still checking Supabase
+  const [isStoreOpen, setIsStoreOpen] = useState<boolean | null>(null);
+  const [statusError, setStatusError] = useState(false);
+
+  useEffect(() => {
+    setBrowserId(getBrowserId());
+  }, []);
+
+  /*
+   * Check restaurant OPEN/CLOSED status.
+   *
+   * Supabase table:
+   * restaurant_settings
+   *
+   * Column:
+   * is_open
+   */
+  const checkRestaurantStatus = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('restaurant_settings')
+        .select('is_open')
+        .limit(1)
+        .single();
+
+      if (error) {
+        console.error('Failed to load restaurant status:', error);
+        setStatusError(true);
+
+        // Keep the current status if we already have one.
+        // On the very first load, fail safely by allowing the site.
+        setIsStoreOpen((current) => current ?? true);
+
+        return;
+      }
+
+      setStatusError(false);
+      setIsStoreOpen(Boolean(data?.is_open));
+    } catch (error) {
+      console.error('Restaurant status check failed:', error);
+
+      setStatusError(true);
+
+      setIsStoreOpen((current) => current ?? true);
+    }
+  };
+
+  /*
+   * Initial status check + automatic polling.
+   *
+   * This means:
+   * Admin OFF -> website detects it
+   * Admin ON  -> website detects it
+   */
+  useEffect(() => {
+    checkRestaurantStatus();
+
+    const interval = window.setInterval(() => {
+      checkRestaurantStatus();
+    }, 10000);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  const handleOpenDetails = (item: FoodItem) => {
+    setModalItem(item);
+    setDetailItemId(item.id);
+  };
+
+  const handleOrderPlaced = (order: Order) => {
+    saveCustomerProfile({
+      name: order.customerName,
+      phone: order.phone,
+    });
+
+    setProfile({
+      name: order.customerName,
+      phone: order.phone,
+    });
+
+    saveLastOrderId(order.id);
+    setTrackedOrderId(order.id);
+    setActiveTab('track');
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleOpenCart = () => {
+    setActiveTab('cart');
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
+
+  const copyBrowserId = async () => {
+    if (!browserId) return;
+
+    try {
+      await navigator.clipboard.writeText(browserId);
+
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 1200);
+    } catch {
+      // Clipboard can be unavailable on non-secure/local contexts.
+    }
+  };
+
+  /*
+   * First wait until both:
+   * 1. Browser ID is ready
+   * 2. Restaurant status is known
+   */
+  if (!browserId || isStoreOpen === null) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-6">
+        <div className="text-center space-y-4">
+          <div className="relative mx-auto w-fit">
+            <Loader2 className="w-10 h-10 animate-spin text-[#4AB4D9]" />
+
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Store className="w-4 h-4 text-[#4AB4D9]" />
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm font-bold text-[#0F172A]">
+              Loading Kushwah Fast Food...
+            </p>
+
+            <p className="text-xs text-[#64748B] mt-1">
+              Checking restaurant availability
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /*
+   * ============================================================
+   * RESTAURANT CLOSED / OFFLINE SCREEN
+   * ============================================================
+   *
+   * When admin changes Kitchen Ordering Status to OFF,
+   * this becomes the ONLY visible website content.
+   */
+  if (!isStoreOpen) {
+    return (
+      <div className="min-h-screen bg-[#0B1220] text-white flex items-center justify-center px-5 py-10 overflow-hidden relative">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-[#4AB4D9]/10 blur-3xl" />
+          <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#4AB4D9]/10 blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border border-white/[0.03]" />
+        </div>
+
+        <div className="relative w-full max-w-xl">
+          <div className="bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-[32px] p-7 sm:p-10 shadow-2xl text-center">
+            {/* Icon */}
+            <div className="mx-auto mb-7 w-24 h-24 rounded-full bg-[#4AB4D9]/10 border border-[#4AB4D9]/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-[#4AB4D9]/10 flex items-center justify-center">
+                <Store className="w-8 h-8 text-[#4AB4D9]" />
+              </div>
+            </div>
+
+            {/* Status badge */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/10 px-4 py-2 mb-5">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+
+              <span className="text-xs font-semibold tracking-wide text-white/70 uppercase">
+                Temporarily unavailable
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
+              Restaurant Not Receiving Orders
+            </h1>
+
+            {/* Description */}
+            <p className="mt-5 text-sm sm:text-base leading-7 text-white/60 max-w-md mx-auto">
+              We're temporarily not accepting orders right now.
+              Please check back later.
+            </p>
+
+            {/* Divider */}
+            <div className="my-8 h-px bg-white/10" />
+
+            {/* Opening information */}
+            <div className="flex items-center justify-center gap-3 text-white/60">
+              <Clock3 className="w-5 h-5 text-[#4AB4D9]" />
+
+              <span className="text-sm">
+                We'll be back soon
+              </span>
+            </div>
+
+            {/* Refresh button */}
+            <button
+              type="button"
+              onClick={checkRestaurantStatus}
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-[#4AB4D9] hover:bg-[#3FA6C9] active:scale-[0.98] transition-all px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#4AB4D9]/20"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Check Again
+            </button>
+
+            {statusError && (
+              <p className="mt-4 text-xs text-white/40">
+                Unable to refresh restaurant status right now.
+              </p>
+            )}
+
+            {/* Brand */}
+            <div className="mt-9 pt-6 border-t border-white/10">
+              <p className="text-xs font-semibold text-white/40 tracking-wide">
+                KUSHWAH FAST FOOD
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /*
+   * ============================================================
+   * NORMAL WEBSITE
+   * ============================================================
+   */
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#2D241E] flex flex-col font-sans">
+      <Header
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        onOpenCart={handleOpenCart}
+      />
+
+      <main className="flex-1">
+        {activeTab === 'home' && (
+          <Home
+            setActiveTab={setActiveTab}
+            setSelectedCategory={setSelectedCategory}
+            onOpenDetails={handleOpenDetails}
+          />
+        )}
+
+        {activeTab === 'menu' && (
+          <Menu
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            onOpenDetails={handleOpenDetails}
+            onOpenCart={handleOpenCart}
+            setActiveTab={setActiveTab}
+          />
+        )}
+
+        {activeTab === 'detail' && (
+          <FoodDetail
+            itemId={detailItemId}
+            foodItem={modalItem}
+            onBack={() => setActiveTab('menu')}
+            onOpenCart={handleOpenCart}
+          />
+        )}
+
+        {activeTab === 'cart' && (
+          <Cart setActiveTab={setActiveTab} />
+        )}
+
+        {activeTab === 'checkout' && (
+          <Checkout
+            setActiveTab={setActiveTab}
+            onOrderPlaced={handleOrderPlaced}
+          />
+        )}
+
+        {activeTab === 'track' && (
+          <OrderTracking initialOrderId={trackedOrderId} />
+        )}
+
+        {activeTab === 'about' && (
+          <About setActiveTab={setActiveTab} />
+        )}
+
+        {activeTab === 'contact' && <Contact />}
+      </main>
+
+      <Footer setActiveTab={setActiveTab} />
+
+      <FoodDetailModal
+        item={modalItem}
+        onClose={() => {
+          setModalItem(null);
+          setDetailItemId(undefined);
+        }}
+        onAddToCart={(item, qty, notes) =>
+          addToCart(item, qty, notes)
+        }
+      />
+
+      {/* Browser-ID status: no login, OTP or Firebase Auth. */}
+      <div className="fixed bottom-3 right-3 z-30 hidden md:block">
+        <button
+          type="button"
+          onClick={copyBrowserId}
+          title="Your browser ID"
+          className="bg-white/95 backdrop-blur border border-[#E2E8F0] shadow-sm rounded-xl px-3 py-2 text-[10px] text-[#64748B] flex items-center gap-2"
+        >
+          <ShieldCheck className="w-3.5 h-3.5 text-[#4AB4D9]" />
+
+          <span>
+            {profile?.name
+              ? `Hi, ${profile.name}`
+              : 'Browser ID active'}
+          </span>
+
+          {copied ? (
+            <Check className="w-3.5 h-3.5 text-emerald-600" />
+          ) : (
+            <Copy className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}

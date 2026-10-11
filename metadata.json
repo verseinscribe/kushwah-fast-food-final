@@ -1,0 +1,6 @@
+{
+  "name": "Kushwah Fast Food",
+  "description": "A modern digital menu, food ordering, and order tracking web app for Kushwah Fast Food.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
