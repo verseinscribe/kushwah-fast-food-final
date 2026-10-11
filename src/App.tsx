@@ -34,7 +34,35 @@ import {
 import { supabase } from './services/supabase';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  const validTabs = ['home', 'menu', 'detail', 'cart', 'checkout', 'track', 'about', 'contact'];
+  const getTabFromHash = () => {
+    const hashTab = window.location.hash.replace(/^#\/?/, '').split(/[?&/]/)[0].toLowerCase();
+    return validTabs.includes(hashTab) ? hashTab : 'home';
+  };
+
+  const [activeTab, setActiveTab] = useState(getTabFromHash);
+
+  // Keep page navigation shareable and make browser Back/Forward work.
+  const navigateToTab = (tab: string) => {
+    const safeTab = validTabs.includes(tab) ? tab : 'home';
+    setActiveTab(safeTab);
+
+    if (window.location.hash !== `#${safeTab}`) {
+      window.history.pushState({ page: safeTab }, '', `#${safeTab}`);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const syncTabFromUrl = () => setActiveTab(getTabFromHash());
+    window.addEventListener('popstate', syncTabFromUrl);
+    window.addEventListener('hashchange', syncTabFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncTabFromUrl);
+      window.removeEventListener('hashchange', syncTabFromUrl);
+    };
+  }, []);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [modalItem, setModalItem] = useState<FoodItem | null>(null);
   const [detailItemId, setDetailItemId] = useState<string | undefined>();
@@ -127,7 +155,7 @@ export default function App() {
 
     saveLastOrderId(order.id);
     setTrackedOrderId(order.id);
-    setActiveTab('track');
+    navigateToTab('track');
 
     window.scrollTo({
       top: 0,
@@ -136,7 +164,7 @@ export default function App() {
   };
 
   const handleOpenCart = () => {
-    setActiveTab('cart');
+    navigateToTab('cart');
 
     window.scrollTo({
       top: 0,
@@ -293,7 +321,7 @@ export default function App() {
     <div className="min-h-screen bg-[var(--app-bg)] text-[var(--app-fg)] flex flex-col font-sans app-shell">
       <Header
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={navigateToTab}
         onOpenCart={handleOpenCart}
       />
 
@@ -320,18 +348,18 @@ export default function App() {
           <FoodDetail
             itemId={detailItemId}
             foodItem={modalItem}
-            onBack={() => setActiveTab('menu')}
+            onBack={() => navigateToTab('menu')}
             onOpenCart={handleOpenCart}
           />
         )}
 
         {activeTab === 'cart' && (
-          <Cart setActiveTab={setActiveTab} />
+          <Cart setActiveTab={navigateToTab} />
         )}
 
         {activeTab === 'checkout' && (
           <Checkout
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateToTab}
             onOrderPlaced={handleOrderPlaced}
           />
         )}
@@ -341,7 +369,7 @@ export default function App() {
         )}
 
         {activeTab === 'about' && (
-          <About setActiveTab={setActiveTab} />
+          <About setActiveTab={navigateToTab} />
         )}
 
         {activeTab === 'contact' && <Contact />}
