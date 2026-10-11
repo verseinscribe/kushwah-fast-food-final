@@ -340,7 +340,7 @@ export default function App() {
             setSelectedCategory={setSelectedCategory}
             onOpenDetails={handleOpenDetails}
             onOpenCart={handleOpenCart}
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateToTab}
           />
         )}
 
@@ -375,7 +375,7 @@ export default function App() {
         {activeTab === 'contact' && <Contact />}
       </main>
 
-      <Footer setActiveTab={setActiveTab} />
+      <Footer setActiveTab={navigateToTab} />
 
       <FoodDetailModal
         item={modalItem}
