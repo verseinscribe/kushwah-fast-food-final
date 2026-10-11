@@ -431,19 +431,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .animate-status-pulse { animation: kff-loader-pulse 2.5s ease-in-out infinite; }
 .float-gently { animation: kff-image-float 6s ease-in-out infinite; }
 
-@supports (animation-timeline: view()) {
-  .site-home > section:not(:first-child) {
-    animation-name: kff-reveal-up;
-    animation-duration: 1ms;
-    animation-fill-mode: both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 22%;
-  }
-  .site-menu .grid.stagger-grid, .site-cart, .site-checkout, .site-tracking {
-    animation-timeline: view();
-    animation-range: entry 0% cover 18%;
-  }
-}
+/* Scroll-driven view() timelines intentionally disabled.
+   They can keep entire sections/cards transparent until a scroll threshold,
+   creating blank gaps between the homepage categories and popular items.
+   Entrance motion remains handled by the non-scroll-driven animations above. */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
