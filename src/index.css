@@ -129,4 +129,10 @@
   [class~="bg-[#EBF7FC]/60"] {
     background-color: rgba(16, 45, 64, .66) !important;
   }
+
+  /* Keep the primary hero action crisp and readable in either system theme. */
+  #hero-order-now-btn {
+    background-color: #ffffff !important;
+    color: #1689b5 !important;
+  }
 }
