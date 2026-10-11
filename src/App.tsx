@@ -168,24 +168,30 @@ export default function App() {
    */
   if (!browserId || isStoreOpen === null) {
     return (
-      <div className="min-h-screen bg-[var(--app-bg)] flex items-center justify-center px-6 app-shell">
-        <div className="text-center space-y-4">
-          <div className="relative mx-auto w-fit loader-stage">
-            <Loader2 className="w-10 h-10 animate-spin text-[#4AB4D9]" />
-
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Store className="w-4 h-4 text-[#4AB4D9]" />
-            </div>
+      <div className="loading-experience min-h-screen flex items-center justify-center px-6 app-shell">
+        <div className="loading-content text-center px-5">
+          <div className="loading-mark mb-8">
+            <Store className="w-9 h-9" strokeWidth={1.8} />
           </div>
 
-          <div>
-            <p className="text-sm font-bold text-[#0F172A]">
-              Loading Kushwah Fast Food...
-            </p>
+          <p className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[.28em] text-[#1689B5] mb-3">
+            KFF · Fresh food experience
+          </p>
 
-            <p className="text-xs text-[#64748B] mt-1">
-              Checking restaurant availability
-            </p>
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--app-fg)]">
+            Getting things ready<span className="text-[#4AB4D9]">.</span>
+          </h1>
+
+          <p className="text-sm text-[#64748B] mt-3 mb-7">
+            Checking restaurant availability
+          </p>
+
+          <div className="loading-progress" aria-label="Loading">
+            <span />
+          </div>
+
+          <div className="loading-dots mt-5" aria-hidden="true">
+            <span /><span /><span />
           </div>
         </div>
       </div>
