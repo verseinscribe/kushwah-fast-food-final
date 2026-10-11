@@ -96,7 +96,7 @@ export const Menu: React.FC<MenuProps> = ({
   const cartSubtotal = getCartSubtotal();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="site-page site-menu max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Menu Header Banner */}
       <div className="bg-[#4AB4D9] text-white p-6 sm:p-10 rounded-3xl shadow-xl space-y-3 relative overflow-hidden border border-[#3BA2C7]">
@@ -231,7 +231,7 @@ export const Menu: React.FC<MenuProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid stagger-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredItems.map((item) => (
             <FoodCard
               key={item.id}
