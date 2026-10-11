@@ -1,6 +1,5 @@
 {
   "name": "kushwah-fast-food-v3",
-<<<<<<< HEAD
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -35,46 +34,3 @@
     "vite": "^6.2.3"
   }
 }
-=======
-  "version": "1.0.0",
-  "private": true,
-  "description": "Modern Restaurant Website for Kushwah Fast Food built with Next.js 15, React 19, TypeScript and Tailwind CSS.",
-  "author": "Jayvansh Singh Kushwah",
-  "license": "MIT",
-  "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "type-check": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.57.4",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.542.0",
-    "next": "15.5.2",
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
-    "sonner": "^2.0.7",
-    "tailwind-merge": "^3.3.1",
-    "zustand": "^5.0.8"
-  },
-  "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^22",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.5.2",
-    "prettier": "^3.6.2",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  },
-  "engines": {
-    "node": ">=20"
-  }
-}
->>>>>>> 99b83109e0f48523893ad12e2ef21eba5a2e539b
