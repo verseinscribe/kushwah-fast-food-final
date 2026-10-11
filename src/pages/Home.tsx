@@ -451,7 +451,7 @@ export const Home: React.FC<HomeProps> = ({
 
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid stagger-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
             {[
               {
@@ -522,7 +522,7 @@ export const Home: React.FC<HomeProps> = ({
 
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid stagger-grid grid-cols-1 md:grid-cols-3 gap-8">
 
           <div className="bg-white p-8 rounded-3xl border border-[#E2E8F0] shadow-xs space-y-3 text-center">
 
