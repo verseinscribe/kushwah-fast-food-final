@@ -107,7 +107,7 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ initialOrderId }) 
       : -1;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="site-page site-tracking max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <div className="text-center max-w-xl mx-auto space-y-2">
         <span className="text-xs font-bold text-[#4AB4D9] uppercase tracking-widest block">
           Live Pickup Status
