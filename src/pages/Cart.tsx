@@ -28,7 +28,7 @@ export const Cart: React.FC<CartProps> = ({ setActiveTab }) => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-6">
+      <div className="site-page site-cart-empty max-w-2xl mx-auto px-4 py-16 text-center space-y-6">
         <div className="w-24 h-24 bg-[#EBF7FC] text-[#4AB4D9] rounded-full flex items-center justify-center mx-auto border border-[#CBD5E1]">
           <ShoppingBag className="w-12 h-12 stroke-[1.5]" />
         </div>
@@ -54,7 +54,7 @@ export const Cart: React.FC<CartProps> = ({ setActiveTab }) => {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="site-page site-cart max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Title Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
