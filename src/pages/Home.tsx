@@ -155,10 +155,10 @@ export const Home: React.FC<HomeProps> = ({
     info?.phone || '';
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="site-home space-y-16 pb-16">
 
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#4AB4D9] text-white rounded-3xl mx-4 sm:mx-6 lg:mx-8 my-4 shadow-xl border border-[#3BA2C7]">
+      <section className="hero-panel relative overflow-hidden bg-[#4AB4D9] text-white rounded-3xl mx-4 sm:mx-6 lg:mx-8 my-4 shadow-xl border border-[#3BA2C7]">
 
         {/* Background Image Overlay */}
         <div className="absolute inset-0 z-0 opacity-15 mix-blend-overlay">
@@ -352,7 +352,7 @@ export const Home: React.FC<HomeProps> = ({
         </div>
 
         {/* Category Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+        <div className="grid stagger-grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
 
           {CATEGORIES.map((cat) => (
             <button
@@ -412,7 +412,7 @@ export const Home: React.FC<HomeProps> = ({
         </div>
 
         {/* Food Items Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid stagger-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
           {popularItems.map((item) => (
             <FoodCard
