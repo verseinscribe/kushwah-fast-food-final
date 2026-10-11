@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ShieldCheck,
   Copy,
@@ -6,6 +6,8 @@ import {
   Store,
   Clock3,
   RefreshCw,
+  PackageCheck,
+  ArrowUpRight,
 } from 'lucide-react';
 
 import { Header } from './components/Header';
@@ -23,6 +25,7 @@ import { Contact } from './pages/Contact';
 
 import { FoodItem, Order } from './types';
 import { addToCart } from './services/storage';
+import { getOrdersByBrowserId, subscribeToOrder, TrackedOrder } from './services/orderService';
 
 import {
   getBrowserId,
@@ -67,6 +70,7 @@ export default function App() {
   const [modalItem, setModalItem] = useState<FoodItem | null>(null);
   const [detailItemId, setDetailItemId] = useState<string | undefined>();
   const [trackedOrderId, setTrackedOrderId] = useState<string | undefined>();
+  const [activeOrder, setActiveOrder] = useState<TrackedOrder | null>(null);
   const [browserId, setBrowserId] = useState('');
   const [profile, setProfile] = useState(getCustomerProfile());
   const [copied, setCopied] = useState(false);
@@ -78,6 +82,51 @@ export default function App() {
   useEffect(() => {
     setBrowserId(getBrowserId());
   }, []);
+
+
+  // Keep a floating order shortcut visible while this browser has an active order.
+  // Completed and cancelled orders are excluded; the latest active order is shown.
+  const refreshActiveOrder = useCallback(async () => {
+    if (!browserId) return;
+
+    try {
+      const orders = await getOrdersByBrowserId();
+      const active = orders.find(
+        (order) => order.status !== 'Completed' && order.status !== 'Cancelled'
+      ) ?? null;
+
+      setActiveOrder(active);
+      if (active) {
+        saveLastOrderId(active.id);
+      }
+    } catch (error) {
+      console.error('Unable to refresh active order:', error);
+    }
+  }, [browserId]);
+
+  useEffect(() => {
+    if (!browserId) return;
+
+    void refreshActiveOrder();
+    const interval = window.setInterval(() => {
+      void refreshActiveOrder();
+    }, 10000);
+
+    return () => window.clearInterval(interval);
+  }, [browserId, refreshActiveOrder]);
+
+  // Realtime status updates remove the shortcut as soon as an order is completed.
+  useEffect(() => {
+    if (!activeOrder?.id) return;
+
+    return subscribeToOrder(activeOrder.id, (updatedOrder) => {
+      if (updatedOrder.status === 'Completed' || updatedOrder.status === 'Cancelled') {
+        void refreshActiveOrder();
+      } else {
+        setActiveOrder(updatedOrder);
+      }
+    });
+  }, [activeOrder?.id, refreshActiveOrder]);
 
   /*
    * Check restaurant OPEN/CLOSED status.
@@ -376,6 +425,32 @@ export default function App() {
       </main>
 
       <Footer setActiveTab={navigateToTab} />
+
+      {activeOrder && (
+        <button
+          type="button"
+          onClick={() => {
+            setTrackedOrderId(activeOrder.id);
+            saveLastOrderId(activeOrder.id);
+            navigateToTab('track');
+          }}
+          aria-label={`Track order ${activeOrder.orderNumber}, status ${activeOrder.status}`}
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-sm flex items-center gap-3 rounded-2xl border border-white/20 bg-[#0F172A] px-4 py-3.5 text-left text-white shadow-[0_14px_40px_rgba(15,23,42,0.32)] transition-all hover:-translate-y-1 hover:bg-[#17243A] active:scale-[0.98]"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#4AB4D9]/15 text-[#4AB4D9]">
+            <PackageCheck className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10px] font-extrabold uppercase tracking-[.16em] text-[#8BD8F0]">
+              Order in progress · #{activeOrder.orderNumber}
+            </span>
+            <span className="mt-1 block truncate text-sm font-black">
+              {activeOrder.status}
+            </span>
+          </span>
+          <ArrowUpRight className="h-5 w-5 shrink-0 text-white/70" />
+        </button>
+      )}
 
       <FoodDetailModal
         item={modalItem}
