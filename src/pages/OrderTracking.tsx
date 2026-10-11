@@ -76,6 +76,13 @@ export const OrderTracking: React.FC<OrderTrackingProps> = ({ initialOrderId }) 
   };
 
   useEffect(() => {
+    // Track should always open from the top, even if the customer navigates here
+    // after scrolling far down another page. Use auto to avoid smooth-scroll
+    // racing with the page transition and leaving the heading partially hidden.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
     // Always restore the most recent order when Track is opened directly
     // (for example from #track, the header, or browser Back/Forward).
     const orderIdToLoad = initialOrderId || getLastOrderId();
