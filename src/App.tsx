@@ -328,7 +328,7 @@ export default function App() {
       <main key={activeTab} className="flex-1 page-transition">
         {activeTab === 'home' && (
           <Home
-            setActiveTab={setActiveTab}
+            setActiveTab={navigateToTab}
             setSelectedCategory={setSelectedCategory}
             onOpenDetails={handleOpenDetails}
           />
