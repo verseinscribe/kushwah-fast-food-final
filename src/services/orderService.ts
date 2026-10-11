@@ -739,9 +739,17 @@ export function subscribeToOrder(
     return () => {};
   }
 
+  // Each caller must get its own channel. App and OrderTracking can
+  // subscribe to the same order at the same time; reusing the topic makes
+  // Supabase return an already-subscribed channel, where .on() throws.
+  const subscriptionId =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
   const channel =
     supabase.channel(
-      `order-${orderId}-${browserId}`
+      `order-${orderId}-${browserId}-${subscriptionId}`
     );
 
   channel.on(
